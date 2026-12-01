@@ -453,20 +453,24 @@ namespace MoveOut
             var r = Rect(root, "Touch");
             Stretch(r);
             touch = r.gameObject;
+            var ink = new Color(0.055f, 0.12f, 0.12f, 0.91f);
+            var tape = new Color(1f, 0.73f, 0.30f, 0.98f);
+            var tapeText = new Color(0.10f, 0.13f, 0.12f);
             var look = Img(r, "LookArea", new Color(0, 0, 0, 0));
             Place(look.rectTransform, new Vector2(1, 0.5f), new Vector2(0, 0), new Vector2(1150, 1080), new Vector2(1, 0.5f));
             look.gameObject.AddComponent<TouchLook>();
-            var stick = Img(r, "Stick", new Color(1, 1, 1, 0.12f));
+            var stick = Img(r, "Stick", new Color(0.055f, 0.12f, 0.12f, 0.50f));
             Place(stick.rectTransform, new Vector2(0, 0), new Vector2(230, 230), new Vector2(300, 300));
-            var knob = Img(stick.transform, "Knob", new Color(1, 1, 1, 0.35f));
+            var knob = Img(stick.transform, "Knob", new Color(0.98f, 0.89f, 0.71f, 0.85f));
             Place(knob.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(120, 120));
             var ts = stick.gameObject.AddComponent<TouchStick>();
             ts.knob = knob.rectTransform;
             void B(string key, string label, Vector2 pos, float s)
             {
-                var img = Img(r, "T_" + key, new Color(1, 1, 1, 0.18f));
+                bool primary = key == "E";
+                var img = Img(r, "T_" + key, primary ? tape : ink);
                 Place(img.rectTransform, new Vector2(1, 0), pos, new Vector2(s, s));
-                var t = Label(img.transform, "L", sans, (int)(s * 0.3f), Color.white, TextAnchor.MiddleCenter);
+                var t = Label(img.transform, "L", sans, (int)(s * 0.3f), primary ? tapeText : Color.white, TextAnchor.MiddleCenter);
                 Stretch(t.rectTransform);
                 t.text = label;
                 var tb = img.gameObject.AddComponent<TouchButton>();
@@ -478,11 +482,11 @@ namespace MoveOut
             B("Q", "換牌", new Vector2(-370, 290), 120);
             B("R", "轉", new Vector2(-170, 400), 120);
             B("Z", "復原", new Vector2(-520, 140), 110);
-            var top = Img(r, "T_Tab", new Color(1, 1, 1, 0.18f));
+            var top = Img(r, "T_Tab", ink);
             Place(top.rectTransform, new Vector2(1, 1), new Vector2(-560, -60), new Vector2(110, 80));
             var tl = Label(top.transform, "L", sans, 28, Color.white, TextAnchor.MiddleCenter); Stretch(tl.rectTransform); tl.text = "搬運單";
             top.gameObject.AddComponent<TouchButton>().key = "Tab";
-            var pz = Img(r, "T_Esc", new Color(1, 1, 1, 0.18f));
+            var pz = Img(r, "T_Esc", ink);
             Place(pz.rectTransform, new Vector2(1, 1), new Vector2(-680, -60), new Vector2(90, 80));
             var pl = Label(pz.transform, "L", sans, 28, Color.white, TextAnchor.MiddleCenter); Stretch(pl.rectTransform); pl.text = "Ⅱ";
             pz.gameObject.AddComponent<TouchButton>().key = "Esc";
