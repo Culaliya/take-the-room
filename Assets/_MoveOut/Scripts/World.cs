@@ -190,6 +190,7 @@ namespace MoveOut
             if (player == null || cur == null) return;
             TrackPlayer();
             AnimateDoors();
+            if (Application.platform == RuntimePlatform.WebGLPlayer && Game.I.onTitle) return;
             UpdateLeaks();
             UpdateAmbience();
         }

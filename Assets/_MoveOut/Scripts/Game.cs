@@ -169,14 +169,12 @@ namespace MoveOut
         void LockCursor()
         {
             if (InputX.touchMode || qa) return;
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
+            InputX.CaptureMouse(true);
         }
 
         void UnlockCursor()
         {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
+            InputX.CaptureMouse(false);
         }
 
         public void Pause()
@@ -255,11 +253,11 @@ namespace MoveOut
                 else if (paused) Resume();
                 else Pause();
             }
-            else if (!paused && !qa && !InputX.touchMode && hadPointerLock && Cursor.lockState != CursorLockMode.Locked && Application.isFocused)
+            else if (!paused && !qa && !InputX.touchMode && hadPointerLock && !InputX.MouseLocked && Application.isFocused)
             {
                 Pause();
             }
-            hadPointerLock = Cursor.lockState == CursorLockMode.Locked;
+            hadPointerLock = InputX.MouseLocked;
             if (paused) return;
             if (peeking) { UpdatePeek(); return; }
             if (InputX.undo && (mover.f == null || !mover.f.moving)) Undo.Pop();

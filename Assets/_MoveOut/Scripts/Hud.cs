@@ -420,7 +420,7 @@ namespace MoveOut
                 "・把門牌插進封存盒，整間房就收進箱子裡。\n" +
                 "・搬錯了沒關係：Z 復原上一步。\n\n" +
                 "<size=46>操作</size>\n" +
-                "WASD 移動　滑鼠 看　E 或左鍵 拿起／放下／開關門／拆掛門牌／握住搬運板\n" +
+                "WASD 移動　滑鼠或 IJKL 看　E 或左鍵 拿起／放下／開關門／拆掛門牌／握住搬運板\n" +
                 "F 打開紙箱看看　Q 換一塊門牌　R 轉向（沙發、手上的東西）\n" +
                 "Z 復原上一步　Tab 搬運單　Esc 暫停";
             Btn(r, "知道了", new Vector2(0, -430), new Vector2(360, 66), () => help.SetActive(false), 30, true);
@@ -544,7 +544,8 @@ namespace MoveOut
             grabHint.text = hudOn && p && p.grabbing ? (InputX.touchMode ? "推一步　／　轉向　／　互動 放手" : "F 推一步    WASD 自選方向    R 轉向    E 放手") : "";
             if (touchStep) touchStep.text = p && p.grabbing ? "推一步" : "看";
             var up = Undo.Peek;
-            undoHint.text = hudOn && up != null ? "Z 復原：" + up : "";
+            string controls = InputX.touchMode ? "左側走路 · 右側滑動轉身" : InputX.MouseLocked ? "WASD 走路 · 滑鼠轉身" : "WASD 走路 · 右鍵拖曳或 IJKL 轉身";
+            undoHint.text = !hudOn ? "" : g.story.segment == 1 ? controls : up != null ? (InputX.touchMode ? "復原 · " : "Z 復原 · ") + up : "";
 
             // 吐司
             if (toastT > 0)

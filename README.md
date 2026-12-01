@@ -12,7 +12,7 @@ The game UI, dispatcher and moving receipt are in Traditional Chinese. Click **é
 
 | Desktop | Action |
 | --- | --- |
-| WASD or arrows, mouse | Walk and look |
+| WASD or arrows, mouse | Walk and look. Right-drag or use I/J/K/L if the browser leaves the mouse free |
 | E or left click | Pick up, put down, use doors or nameplates, grip or release the dolly |
 | F | Inspect a packing box, or push the dolly one stop while gripping it |
 | R | Rotate a held item, or turn the sofa on a taped turning circle |

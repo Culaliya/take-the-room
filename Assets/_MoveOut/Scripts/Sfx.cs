@@ -82,6 +82,27 @@ namespace MoveOut
         public static Vector2 touchMove, touchLook;
         static bool tI, tF, tQ, tR, tZ, tTab, tEsc;
 
+        static float acceptLookAt;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")] static extern void MO_SetMouseCapture(int active);
+        [System.Runtime.InteropServices.DllImport("__Internal")] static extern int MO_MouseLocked();
+        [System.Runtime.InteropServices.DllImport("__Internal")] static extern float MO_ReadMouse(int vertical);
+        public static bool MouseLocked => MO_MouseLocked() != 0;
+#else
+        public static bool MouseLocked => Cursor.lockState == CursorLockMode.Locked;
+#endif
+        public static void CaptureMouse(bool active)
+        {
+            acceptLookAt = Time.unscaledTime + 0.25f;
+            look = touchLook = Vector2.zero;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            MO_SetMouseCapture(active ? 1 : 0);
+#else
+            Cursor.lockState = active ? CursorLockMode.Locked : CursorLockMode.None;
+            Cursor.visible = !active;
+#endif
+        }
+
         public static void Press(string k)
         {
             switch (k)
@@ -102,13 +123,23 @@ namespace MoveOut
                                  (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow) ? 1 : 0) - (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow) ? 1 : 0));
             move = Vector2.ClampMagnitude(kb + touchMove, 1);
             look = Vector2.zero;
-            if (lookAllowed && (Cursor.lockState == CursorLockMode.Locked || !touchMode && Input.GetMouseButton(1)))
-                look = new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y")) * 2.0f * sensitivity;
-            look += touchLook * sensitivity;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var mouse = new Vector2(MO_ReadMouse(0), MO_ReadMouse(1)) * 0.20f;
+#else
+            var mouse = MouseLocked || Input.GetMouseButton(1)
+                ? new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y")) * 2f : Vector2.zero;
+#endif
+            if (lookAllowed && Time.unscaledTime >= acceptLookAt)
+            {
+                float horizontal = (Input.GetKey(KeyCode.L) ? 1 : 0) - (Input.GetKey(KeyCode.J) ? 1 : 0);
+                float vertical = (Input.GetKey(KeyCode.I) ? 1 : 0) - (Input.GetKey(KeyCode.K) ? 1 : 0);
+                look = ((touchMode ? Vector2.zero : mouse) + touchLook) * sensitivity
+                     + new Vector2(horizontal, vertical) * (95f * Time.unscaledDeltaTime);
+            }
             touchLook = Vector2.zero;
-            interact = Input.GetKeyDown(KeyCode.E) || (Cursor.lockState == CursorLockMode.Locked && Input.GetMouseButtonDown(0)) || tI;
+            interact = Input.GetKeyDown(KeyCode.E) || (lookAllowed && !touchMode && Input.GetMouseButtonDown(0)) || tI;
             secondary = Input.GetKeyDown(KeyCode.F) || tF;
-            cycle = Input.GetKeyDown(KeyCode.Q) || Input.mouseScrollDelta.y != 0 && Cursor.lockState == CursorLockMode.Locked || tQ;
+            cycle = Input.GetKeyDown(KeyCode.Q) || Input.mouseScrollDelta.y != 0 && MouseLocked || tQ;
             rotate = Input.GetKeyDown(KeyCode.R) || tR;
             undo = Input.GetKeyDown(KeyCode.Z) || tZ;
             checklist = Input.GetKeyDown(KeyCode.Tab) || tTab;
