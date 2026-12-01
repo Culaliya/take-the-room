@@ -1,0 +1,25 @@
+/Library/
+/Temp/
+/Obj/
+/Logs/
+/UserSettings/
+/Artifacts/
+/Build/
+/Builds
+/MemoryCaptures/
+/Recordings/
+/.vs/
+/.idea/
+.DS_Store
+__pycache__/
+*.pyc
+*.csproj
+*.sln
+*.userprefs
+*.p12
+*.mobileprovision
+.env
+.env.*
+
+# Generated temporarily by the Unity performance-test package during builds.
+/Assets/Resources/PerformanceTestRun*.json*

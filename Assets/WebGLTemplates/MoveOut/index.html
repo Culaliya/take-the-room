@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no">
+  <title>{{{ PRODUCT_NAME }}}</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #1b1612; overflow: hidden; }
+    #unity-canvas { width: 100%; height: 100%; display: block; background: #1b1612; outline: none; }
+    #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(ellipse at 50% 36%, #31504a 0%, #112b29 78%); color: #f3e6d4; font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    #room { display: block; width: min(58vw, 47vh, 410px); height: auto; border-radius: 5px; margin: 0 0 3vh; }
+    #loading h1 { font-weight: 600; font-size: clamp(22px, 4vw, 44px); margin: 0 0 22px; background: #e9a23b; color: #2a1b10;
+      padding: 6px 20px; transform: rotate(-1.5deg); }
+    #bar { width: min(60vw, 420px); height: 6px; background: #3a3029; border-radius: 3px; overflow: hidden; }
+    #fill { height: 100%; width: 0; background: #e9a23b; transition: width .2s; }
+    #hint { margin-top: 14px; font-size: 14px; opacity: .7; }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="loading">
+    <img id="room" src="cover.jpg" alt="">
+    <h1>退租時請把房間帶走</h1>
+    <div id="bar"><div id="fill"></div></div>
+    <div id="hint">正在把房間裝箱……</div>
+  </div>
+  <script>
+    var canvas = document.querySelector("#unity-canvas");
+    var fill = document.querySelector("#fill");
+    var loading = document.querySelector("#loading");
+    var config = {
+      arguments: [],
+      dataUrl: "Build/{{{ DATA_FILENAME }}}",
+      frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_THREADS
+      workerUrl: "Build/{{{ WORKER_FILENAME }}}",
+#endif
+#if USE_WASM
+      codeUrl: "Build/{{{ CODE_FILENAME }}}",
+#endif
+#if MEMORY_FILENAME
+      memoryUrl: "Build/{{{ MEMORY_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+      symbolsUrl: "Build/{{{ SYMBOLS_FILENAME }}}",
+#endif
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+    };
+    var script = document.createElement("script");
+    script.src = "Build/{{{ LOADER_FILENAME }}}";
+    script.onload = function () {
+      createUnityInstance(canvas, config, function (p) { fill.style.width = (p * 100) + "%"; })
+        .then(function (inst) { loading.remove(); window.unityInstance = inst; canvas.focus(); })
+        .catch(function (m) { document.querySelector("#hint").textContent = "載入失敗：" + m; });
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
