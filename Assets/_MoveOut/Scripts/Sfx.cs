@@ -95,6 +95,7 @@ namespace MoveOut
         {
             acceptLookAt = Time.unscaledTime + 0.25f;
             look = touchLook = Vector2.zero;
+            interact = false;
 #if UNITY_WEBGL && !UNITY_EDITOR
             MO_SetMouseCapture(active ? 1 : 0);
 #else
@@ -137,7 +138,9 @@ namespace MoveOut
                      + new Vector2(horizontal, vertical) * (95f * Time.unscaledDeltaTime);
             }
             touchLook = Vector2.zero;
-            interact = Input.GetKeyDown(KeyCode.E) || (lookAllowed && !touchMode && Input.GetMouseButtonDown(0)) || tI;
+            // The click that starts or resumes the game belongs to the menu.
+            bool clickInWorld = lookAllowed && !touchMode && Time.unscaledTime >= acceptLookAt && Input.GetMouseButtonDown(0);
+            interact = Input.GetKeyDown(KeyCode.E) || clickInWorld || tI;
             secondary = Input.GetKeyDown(KeyCode.F) || tF;
             cycle = Input.GetKeyDown(KeyCode.Q) || Input.mouseScrollDelta.y != 0 && MouseLocked || tQ;
             rotate = Input.GetKeyDown(KeyCode.R) || tR;
