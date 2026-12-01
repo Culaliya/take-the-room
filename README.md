@@ -27,12 +27,38 @@ On touchscreens use the left stick to walk, drag the right side to look, and tap
 
 先收窗邊的檯燈，跟著搬運單上的箭頭走。沙發排在第二趟。搬運板會在地上各個停靠點之間移動，門太窄或路上有東西就會停下。玄關的空房可以借來轉身。交屋時，點交單記下你真正帶走的東西。
 
+## English moving guide
+
+<details>
+<summary>Job 1 · The living room in the wardrobe</summary>
+
+Pick up the lamp and walk through the living-room door. Appearing beside the storeroom means the loop worked. Set the lamp on a clear patch of floor, close the storeroom door and unhook its 客廳 (living room) nameplate. Walk back to the foyer and close the old living-room door behind you. Hang the plate on the wardrobe. The lamp, books and stool can now travel from the wardrobe to the truck.
+</details>
+
+<details>
+<summary>Job 2 · The sofa that cannot turn</summary>
+
+Mount 客廳 on the wide loading door in the foyer. Grip the dolly with E and use F to move it one stop at a time. Release it in the foyer, close the wide door and swap in 空房 (empty room). Push the sofa into the taped circle and turn it 90 degrees with R. Its narrow end can now fit through the foyer on the way to the truck.
+</details>
+
+<details>
+<summary>Job 3 · Pack the balcony</summary>
+
+Reconnect the living room through the wardrobe. Carry the folding chair from the balcony to the truck. With empty hands, close the glass door and take its 陽台 (balcony) nameplate. Fit the plate into a packing box and make sure the box is on the truck.
+</details>
+
+<details>
+<summary>Job 4 · The last thing to move is home</summary>
+
+Choose any keepsakes or extra rooms you want. Bring an empty box onto the truck before removing the 玄關 (foyer) nameplate at the truck's rear opening. Fit the plate into the box, then look inside a packed room with F. Your handover receipt records what came with you.
+</details>
+
 ## Open and build
 
 1. Open the directory containing `Assets`, `Packages` and `ProjectSettings` with **Unity 6000.3.7f1**. Unity will restore the packages in the lockfile.
 2. Open `Assets/_MoveOut/Scenes/Main.unity` and enter Play mode. The scene constructs the apartment at runtime. Generated art, audio and the required font subsets are included.
 3. Install the Unity build module for the platform you want to export. In Build Profiles, build the main scene, or run `Tools/build.sh webgl` on macOS. Other supported targets are `mac`, `win`, `ios` and `iossim`. Set `UNITY_EDITOR` to override the editor executable or `MO_BUILD_ROOT` to choose an output directory.
-4. To host the web build, serve the contents of the WebGL output directory over HTTP. For itch.io, put `index.html` and `Build/` at the root of a ZIP.
+4. To host the web build, serve the contents of the WebGL output directory over HTTP. For itch.io, put `index.html`, `cover.jpg` and `Build/` at the root of a ZIP.
 
 `Tools/gen_textures.py` and `Tools/gen_audio.py` generate the game's procedural art and sound. Run `python3 Tools/fonts.py` after adding Chinese strings. These optional regeneration scripts use Pillow, NumPy, SciPy and fontTools.
 
