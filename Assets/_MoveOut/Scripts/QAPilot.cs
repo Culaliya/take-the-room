@@ -204,18 +204,23 @@ namespace MoveOut
             yield return Go("living", new Vector3(-0.95f, 0, 4.2f), -60, 18);
             yield return Pick("lamp");
             yield return Go("living", new Vector3(0, 0, 1.2f), 180, 0);
-            yield return OpenMouth("living");
-            yield return Sec(0.4f);
-            yield return Shot("loop_view");
-            // 走進鏡像（儲物間那一側出來）
-            var L = w.S("living");
-            var mm = World.FrameSpaceMatrix(L, w.F("FC"), L) * Matrix4x4.TRS(Vector3.zero, Quaternion.identity, Vector3.one);
-            var inside = mm.MultiplyPoint3x4(new Vector3(-1.9f, 0, 1.7f));
-            w.player.SetPose(inside, w.player.yaw, 0);
+            InputX.Press("E");
             yield return Frames(4);
-            Ok(w.cur == L, "loop teleport keeps living");
+            var L = w.S("living");
+            Ok(w.F("FC").wantOpen, "normal interaction opens the loop door from inside");
+            yield return WaitDoors();
+            yield return Shot("loop_view");
+            InputX.touchMove = Vector2.up;
+            float walking = 0;
+            while (walking < 2.5f && L.transform.InverseTransformPoint(w.player.transform.position).x > -1.2f)
+            {
+                walking += Time.deltaTime;
+                yield return null;
+            }
+            InputX.touchMove = Vector2.zero;
+            yield return Frames(4);
             var lp = L.transform.InverseTransformPoint(w.player.transform.position);
-            Ok(lp.x < -1.0f, "loop teleport lands near storage door (x=" + lp.x.ToString("0.00") + ")");
+            Ok(w.cur == L && lp.x < -1.2f, "walking through loop actually returns beside the storage door: " + lp);
             yield return Go("living", new Vector3(-1.6f, 0, 1.7f), -90, 12);
             yield return Shot("storage_plate");
             string why;
